@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.dependencies import get_current_user
 from app.models import Calculation, User
-from app.operations import compute
+from app.calculator import compute
 from app.schemas import CalculationCreate, CalculationRead, CalculationUpdate
 
 router = APIRouter(prefix="/calculations", tags=["calculations"])

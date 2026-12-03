@@ -2,7 +2,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from app.operations import CalculationType
+from app.calculator import CalculationType
 
 
 class CalculationCreate(BaseModel):

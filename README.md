@@ -1,8 +1,8 @@
-# FastAPI Calculator: Users + Calculation BREAD
+# FastAPI Calculator: JWT Auth + Front-End + Playwright E2E
 
 ![CI/CD](https://github.com/hptankeu1/fastapi-calculator/actions/workflows/ci.yml/badge.svg)
 
-A FastAPI back end with user registration and login (bcrypt password hashing and JWT tokens). Logged-in users get calculation BREAD endpoints: Browse, Read, Edit, Add and Delete. Data lives in PostgreSQL through SQLAlchemy and is validated with Pydantic. GitHub Actions runs the integration tests on every push and then publishes the Docker image to Docker Hub.
+A FastAPI app with JWT registration and login, HTML/CSS/JS register and login pages, Playwright end-to-end tests, and a GitHub Actions pipeline. The pipeline tests every commit and pushes the Docker image to Docker Hub. It also includes the calculation BREAD API from Module 12; the calculation front-end comes in Module 14.
 
 **Docker Hub:** https://hub.docker.com/r/htankeu/fastapi-calculator
 
@@ -10,130 +10,124 @@ A FastAPI back end with user registration and login (bcrypt password hashing and
 docker pull htankeu/fastapi-calculator:latest
 ```
 
+## Features
+
+- **`POST /register`**: validates the data with Pydantic, rejects duplicates (409), hashes the password with bcrypt, stores the user and returns a JWT (201).
+- **`POST /login`**: valid credentials return a JWT (200). Invalid credentials return **401 Unauthorized**.
+- **Front-end pages**: `/register`, `/login` and `/dashboard`.
+  - Client-side validation: email format, password of at least 8 characters with a letter and a number, and matching password confirmation.
+  - The JWT is stored in `localStorage` under the `access_token` key.
+  - The dashboard uses the token for an authenticated request (`GET /users/me` with `Authorization: Bearer <token>`).
+- **Playwright E2E tests**: positive and negative register and login flows.
+- **CI/CD**: integration tests, then a live server with Playwright, then the Docker image smoke test and push to Docker Hub.
+
 ## Endpoints
 
-| Method | Path | Auth | Description |
-|---|---|---|---|
-| POST | `/users/register` | – | Create a user (`UserCreate`). Returns `UserRead`, status 201 |
-| POST | `/users/login` | – | Log in with username **or** email. Returns a JWT `access_token` |
-| GET | `/users/me` | Bearer | Current user |
-| GET | `/calculations` | Bearer | **Browse** your calculations |
-| GET | `/calculations/{id}` | Bearer | **Read** one calculation |
-| PUT / PATCH | `/calculations/{id}` | Bearer | **Edit** (partial update; the result is recomputed) |
-| POST | `/calculations` | Bearer | **Add** (`CalculationCreate`). Returns `CalculationRead`, status 201 |
-| DELETE | `/calculations/{id}` | Bearer | **Delete** (204) |
+| Method | Path | Description |
+|---|---|---|
+| GET | `/register`, `/login`, `/dashboard` | Front-end pages (`/` redirects to `/login`) |
+| POST | `/register` | `{"email", "password", "username"?}`. Returns `{access_token, token_type, user}`, status 201 |
+| POST | `/login` | `{"email", "password"}`. Returns `{access_token, token_type, user}`, or 401 |
+| GET | `/users/me` | Current user (Bearer token required) |
+| POST | `/users/register`, `/users/login` | Module 12 API routes (still available) |
+| GET/POST/PUT/PATCH/DELETE | `/calculations[/{id}]` | Calculation BREAD (Bearer token required) |
 
-Calculation types are `add`, `subtract`, `multiply` and `divide`. Each user can only see and change their own calculations. Another user's calculation returns 404.
-
-**Validation and errors:** bad input returns `422`, for example an invalid email, a weak password, dividing by zero, an unknown operation or a non-numeric operand. A duplicate username or email returns `409`, wrong credentials or a missing token returns `401`, and a missing calculation returns `404`.
-
-## Project structure
-
-```
-app/
-  main.py              # FastAPI app; creates tables on startup
-  database.py          # engine, SessionLocal, get_db
-  security.py          # bcrypt hashing + JWT
-  dependencies.py      # get_current_user (Bearer token)
-  operations.py        # add/subtract/multiply/divide
-  models/              # SQLAlchemy User, Calculation (one-to-many)
-  schemas/             # UserCreate, UserLogin, UserRead, Token,
-                       # CalculationCreate, CalculationUpdate, CalculationRead
-  routers/             # users.py, calculations.py
-tests/                 # pytest integration + unit tests
-.github/workflows/ci.yml
-Dockerfile, docker-compose.yml, init-test-db.sql
-docs/REFLECTION.md
-```
-
-## Run the app with Docker Compose
+## Run the front end
 
 ```bash
 docker compose up --build
 ```
 
-- API docs (Swagger): http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
-- pgAdmin: http://localhost:5050 (`admin@example.com` / `admin`; server host `db`, password `postgres`)
+Then open:
 
-## Manual checks with OpenAPI (`/docs`)
+- http://localhost:8000/register: create an account
+- http://localhost:8000/login: log in (you're redirected to the dashboard)
+- http://localhost:8000/docs: Swagger / OpenAPI
 
-1. **POST `/users/register`**: click *Try it out*, send `{"username": "alice", "email": "alice@example.com", "password": "Secret123"}`, and expect **201**.
-2. **POST `/users/login`**: send `{"username_or_email": "alice", "password": "Secret123"}`, then copy the `access_token` from the response.
-3. Click **Authorize** (top right), paste the token, then click *Authorize* and *Close*.
-4. **POST `/calculations`**: send `{"type": "add", "a": 10, "b": 5}` and expect **201** with `"result": 15`.
-5. **GET `/calculations`**: the list should contain that calculation.
-6. **GET `/calculations/1`**: returns the single calculation.
-7. **PATCH `/calculations/1`**: send `{"type": "multiply"}`. The result becomes `50`.
-8. **DELETE `/calculations/1`**: expect **204**. A GET on the same id now returns **404**.
-9. Error checks:
-   - POST `{"type": "divide", "a": 1, "b": 0}` returns **422**.
-   - Logging in with a wrong password returns **401**.
-
-## Run the integration tests locally
-
-The tests use a real PostgreSQL database, `fastapi_test_db`, which they create, empty between tests and drop at the end.
-
-**Option A: Postgres from Docker Compose (simplest)**
+To run without Docker, use any Postgres database:
 
 ```bash
-docker compose up -d db          # also creates fastapi_test_db (init-test-db.sql)
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+export DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/fastapi_db
+uvicorn app.main:app --reload
+```
+
+## Run the tests locally
+
+One-time setup:
+
+```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
-pytest --cov=app
+playwright install --with-deps chromium
+docker compose up -d db          # Postgres on localhost:5432 (also creates fastapi_test_db)
 ```
 
-**Option B: any Postgres.** Point `DATABASE_URL` at an empty database:
+**Integration tests (pytest + Postgres):**
 
 ```bash
-export DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/fastapi_test_db
-pytest
+pytest tests
 ```
 
-What the tests cover (41 tests):
+**Playwright E2E tests.** These start their own uvicorn server against `fastapi_db`:
 
-- `tests/test_users.py`
-  - Registration works, and the database stores a bcrypt hash rather than the plain password.
-  - A duplicate username or email returns 409.
-  - Invalid payloads return 422.
-  - Login works with a username or an email.
-  - A wrong password or unknown user returns 401.
-  - `/users/me` requires a token.
-- `tests/test_calculations.py`
-  - Each operation is created with the correct result.
-  - A full Add → Read → Browse → Edit (PUT and PATCH) → Delete lifecycle, checked against the database.
-  - Invalid data returns 422, missing ids return 404 and missing tokens return 401.
-  - One user can't touch another user's calculations.
-- `tests/test_operations.py`: unit tests for the arithmetic, the schemas, hashing and JWT.
+```bash
+pytest e2e -v
+pytest e2e -v --headed --slowmo 500   # watch the browser
+```
 
-## CI/CD (GitHub Actions)
+To test a server that's already running (for example, `docker compose up`), pass its URL:
+
+```bash
+BASE_URL=http://localhost:8000 pytest e2e -v
+```
+
+### What the E2E tests check
+
+| Test | Type | What it checks |
+|---|---|---|
+| `test_register_with_valid_data_shows_success` | Positive | Server returns 201, a success message appears, the token is saved to `localStorage` and the browser is redirected to the dashboard |
+| `test_login_with_correct_credentials_stores_token` | Positive | Server returns 200, a success message appears, the token is saved and the dashboard shows the user's email |
+| `test_register_with_short_password_shows_error` | Negative | The password field error appears and **no request is sent** to the server |
+| `test_login_with_wrong_password_shows_invalid_credentials` | Negative | Server returns **401** and the page shows "Invalid email or password." |
+| Extra tests | Negative | Invalid email, passwords that don't match, a duplicate email (409), empty login fields, the dashboard without a token, and logout clearing the token |
+
+## CI/CD
 
 `.github/workflows/ci.yml` runs on every push and pull request to `main`:
 
-1. **test**: starts a `postgres:16` service, installs the dependencies and runs `pytest`.
-2. **build-and-push**: runs only after the tests pass, on pushes to `main`. It builds the image, smoke-tests it against Postgres (`GET /health`) and pushes `htankeu/fastapi-calculator:latest` and `:<commit-sha>` to Docker Hub.
+1. **test**
+   - Starts Postgres and runs `pytest tests`.
+   - Starts the FastAPI server with uvicorn and runs `pytest e2e` (Playwright, Chromium) against it.
+   - If a test fails, the Playwright traces and screenshots are uploaded.
+2. **build-and-push**: runs only if every test passes, on pushes to `main`.
+   - Builds the image and smoke-tests it: `/health`, `/login` and `/register` must respond.
+   - Pushes `htankeu/fastapi-calculator:latest` and `:<commit-sha>` to Docker Hub.
 
-Required repository secrets (*Settings → Secrets and variables → Actions*):
+Required repository secrets (*Settings → Secrets and variables → Actions*): `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` (a Docker Hub access token with Read & Write scope).
 
-| Secret | Value |
-|---|---|
-| `DOCKERHUB_USERNAME` | your Docker Hub username |
-| `DOCKERHUB_TOKEN` | a Docker Hub access token (*Account settings → Personal access tokens*, Read & Write) |
+## Project structure
 
-## Run the published image
-
-```bash
-docker network create calc-net
-docker run -d --name calc-db --network calc-net \
-  -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=fastapi_db postgres:16
-docker run -d --name calc-api --network calc-net -p 8000:8000 \
-  -e DATABASE_URL=postgresql+psycopg2://postgres:postgres@calc-db:5432/fastapi_db \
-  htankeu/fastapi-calculator:latest
-# open http://localhost:8000/docs
+```
+app/
+  main.py                 # app, static files, routers
+  routers/users.py        # POST /register, /login (JWT) + /users/*
+  routers/pages.py        # GET /register, /login, /dashboard (HTML)
+  routers/calculations.py # calculation BREAD
+  schemas/  models/  security.py  dependencies.py  calculator.py  database.py
+  static/
+    register.html  login.html  dashboard.html
+    css/style.css
+    js/auth.js  js/register.js  js/login.js  js/dashboard.js
+tests/                    # pytest integration tests (API + DB)
+e2e/                      # Playwright E2E tests
+.github/workflows/ci.yml
+docs/REFLECTION.md
 ```
 
 ## Troubleshooting
 
-- **`container name "/postgres_db" is already in use`**: an older project's stack is still running. Run `docker compose down` in that project's folder first.
-- **500 error, `column users.password_hash does not exist`**: the database volume holds an old `users` table from an earlier assignment. Reset it with `docker compose down -v && docker compose up --build`.
-- **Port 5432 already in use**: change the `db` port mapping to `"5433:5432"`, and use port 5433 in `DATABASE_URL` when you run the tests.
+- **`container name "/postgres_db" is already in use`**: run `docker rm -f postgres_db fastapi_app pgadmin`.
+- **`column users.password_hash does not exist`**: the volume holds an old schema. Reset it with `docker compose down -v`.
+- **`Executable doesn't exist ... chromium`**: run `playwright install chromium` inside your virtualenv.

@@ -7,3 +7,6 @@ venv/
 .coverage
 htmlcov/
 .DS_Store
+test-results/
+server.log
+*:Zone.Identifier

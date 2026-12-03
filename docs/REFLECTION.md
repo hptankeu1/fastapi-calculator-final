@@ -1,26 +1,26 @@
-# Reflection: User Authentication, Calculation BREAD and CI/CD to Docker Hub
+# Reflection: JWT Authentication, Front-End Pages and Playwright E2E Tests
 
 ## What I built
 
-This module finished the back end of the calculator. I added user registration and login, with passwords hashed using bcrypt and a JWT returned on login. I added the five BREAD endpoints for calculations, each restricted to the logged-in user. I wrote 41 pytest tests that run against a real PostgreSQL database, and a GitHub Actions pipeline that tests every commit and publishes a working Docker image to Docker Hub.
+In this module I connected a browser front end to the authentication back end. `POST /register` validates the data, hashes the password and returns a JWT. `POST /login` returns a JWT for valid credentials and a 401 otherwise. I built register, login and dashboard pages in plain HTML, CSS and JavaScript, with client-side validation and the token stored in `localStorage`. Ten Playwright tests drive a real Chromium browser through the positive and negative flows. The GitHub Actions pipeline now starts a database and a live server, runs both the integration tests and the Playwright tests, and only then pushes the image to Docker Hub.
 
 ## Key experiences
 
-- **Schemas as the contract.** Keeping separate Pydantic schemas for input and output (`UserCreate` vs `UserRead`, `CalculationCreate` vs `CalculationRead`) meant the password hash can never leak into a response. Most validation also happens before my code runs. An invalid email, a weak password, an unknown operation or dividing by zero is rejected with a 422 automatically.
-- **Secure password handling.** Passwords are never stored. Only a salted bcrypt hash is saved, and login compares against the hash. The login error deliberately doesn't say whether the username or the password was wrong.
-- **Authorization, not just authentication.** A valid token isn't enough. Every calculation query filters on `user_id`, and asking for another user's calculation returns 404, not 403, so it doesn't reveal that the record exists. A dedicated test checks this.
-- **Integration tests vs unit tests.** Unit tests check the arithmetic, but the integration tests caught the real problems: commit and refresh behavior, unique constraints, and cascade deletes. Each test can also check the database directly, for example that the stored password starts with the bcrypt `$2` prefix.
-- **Pipeline gating.** The Docker push job depends on the test job (`needs: test`), so a broken commit never reaches Docker Hub. Before pushing, the pipeline also starts the built image against Postgres and calls `/health`, which proves the published image actually runs.
+- **Validation on both sides.** The front end checks the email format, password length and the password confirmation so the user gets instant feedback. The server enforces the same rules with Pydantic, because client-side checks can be skipped by anyone calling the API directly. I kept the rules identical: at least 8 characters, with a letter and a number.
+- **How the JWT flows through the app.** After login the token goes into `localStorage`. The dashboard sends it back as `Authorization: Bearer <token>` to load `/users/me`. If the server answers 401, the page clears the token and returns to the login page. That made the stateless token model concrete for me.
+- **E2E vs integration tests.** The pytest integration tests check the API and the database directly. Playwright checks what a user actually sees: that the error message appears, that the token is saved and that the page redirects. For the short-password test I also recorded network requests, to prove the form never reached the server.
+- **Stable selectors.** Using `id` and `data-testid` attributes, plus Playwright's `expect()` that retries automatically, made the tests reliable without any `sleep()` calls.
 
 ## Challenges and how I solved them
 
-1. **Stale database schema.** My Postgres volume still had the `users` table from the earlier SQL assignment, which had no `password_hash` column. `create_all()` doesn't change existing tables, so registration failed with a 500 error. I fixed it by resetting the volume with `docker compose down -v`. That showed me why real projects use migrations, such as Alembic.
-2. **Test isolation.** Tests that share a database can affect each other. I create the schema once per test session and run `TRUNCATE ... RESTART IDENTITY CASCADE` after each test, so every test starts empty and ids always start at 1.
-3. **Partial updates and validation.** For PATCH, I couldn't check for division by zero in the schema alone, because `b` might be the only field sent while the stored type is `divide`. The route merges the update with the stored values, recomputes the result and returns 422 if it's invalid, without changing the record.
-4. **Docker Hub credentials.** The pipeline needs a Docker Hub access token stored as a GitHub secret, never in the code. Creating the token with Read & Write scope and naming the secrets exactly as the workflow expects (`DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN`) fixed the login step.
+1. **Browser validation hiding my messages.** With `type="email"` and `required`, Chrome showed its own popup and my JavaScript never ran, so the tests couldn't find my error text. Adding `novalidate` to the forms let my own validation and messages take over.
+2. **The success message vs the redirect.** After a successful login the page redirects to the dashboard. If the redirect happened immediately, the test could miss the success message. I added a short delay before redirecting and used `page.expect_response()` to wait for the server's reply before checking the UI.
+3. **Starting the server for E2E tests.** Playwright needs a running app. In CI the workflow starts uvicorn and waits for `/health` before running the tests. Locally, a session fixture starts the server automatically on a free port, so `pytest e2e` works with one command.
+4. **Test data collisions.** Repeated runs against the same database failed on duplicate emails. Each test now generates a unique email with `uuid`, so tests are independent and can run in any order.
+5. **Installing browsers in CI.** The GitHub runner has no Chromium for Playwright, so I added `playwright install --with-deps chromium`. If a test fails, the workflow uploads Playwright traces and screenshots to make debugging easier.
 
-## What I would improve next
+## Next steps (Module 14)
 
-- Add Alembic migrations instead of `create_all()`.
-- Add refresh tokens and expiry handling on the front end (Module 13).
-- Add pagination and filtering to `GET /calculations`.
+- Add the calculation BREAD screens to the dashboard, using the same `authFetch()` helper.
+- Handle token expiry on the front end.
+- Consider an httpOnly cookie instead of `localStorage`, to reduce exposure to XSS.

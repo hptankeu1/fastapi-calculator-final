@@ -43,7 +43,7 @@ def test_register_duplicate_email_returns_409(client):
         {"username": "alice", "email": "a@example.com", "password": "short1"},       # < 8 chars
         {"username": "alice", "email": "a@example.com", "password": "nodigitshere"}, # no digit
         {"username": "bad name!", "email": "a@example.com", "password": "Secret123"},# bad chars
-        {"email": "a@example.com", "password": "Secret123"},                         # missing
+        {"username": "alice", "password": "Secret123"},                              # no email
     ],
 )
 def test_register_invalid_data_returns_422(client, payload):

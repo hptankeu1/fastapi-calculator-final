@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · FastAPI Calculator</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <main class="card">
+    <p class="brand">FastAPI Calculator</p>
+    <h1 id="welcome">Loading…</h1>
+    <p class="subtitle">You are logged in. Calculations arrive in Module 14.</p>
+
+    <div id="message" class="message" role="alert" aria-live="polite" data-testid="message"></div>
+
+    <dl class="profile" id="profile" hidden>
+      <dt>Username</dt><dd id="profile-username"></dd>
+      <dt>Email</dt><dd id="profile-email"></dd>
+      <dt>Member since</dt><dd id="profile-created"></dd>
+    </dl>
+
+    <button id="logout" type="button" class="secondary">Log out</button>
+  </main>
+
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

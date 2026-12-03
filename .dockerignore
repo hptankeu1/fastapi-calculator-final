@@ -11,3 +11,5 @@ tests
 docs
 screenshots
 .env
+e2e
+test-results

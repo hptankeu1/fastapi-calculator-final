@@ -12,7 +12,7 @@ env:
 
 jobs:
   test:
-    name: Integration tests (pytest + Postgres)
+    name: Integration + Playwright E2E tests
     runs-on: ubuntu-latest
 
     services:
@@ -31,7 +31,6 @@ jobs:
           --health-retries 10
 
     env:
-      DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5432/fastapi_test_db
       SECRET_KEY: ci-test-secret
 
     steps:
@@ -45,8 +44,43 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
 
-      - name: Run tests
-        run: pytest --cov=app --cov-report=term-missing
+      - name: Install Playwright browser
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run integration tests (pytest)
+        env:
+          DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5432/fastapi_test_db
+        run: pytest tests --cov=app --cov-report=term-missing
+
+      - name: Create E2E database
+        run: PGPASSWORD=postgres psql -h localhost -U postgres -c "CREATE DATABASE fastapi_e2e_db"
+
+      - name: Start FastAPI server
+        env:
+          DATABASE_URL: postgresql+psycopg2://postgres:postgres@localhost:5432/fastapi_e2e_db
+        run: |
+          nohup uvicorn app.main:app --host 127.0.0.1 --port 8000 > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fs http://127.0.0.1:8000/health && exit 0
+            sleep 1
+          done
+          cat server.log
+          exit 1
+
+      - name: Run Playwright E2E tests
+        env:
+          BASE_URL: http://127.0.0.1:8000
+        run: pytest e2e -v --tracing retain-on-failure --screenshot only-on-failure
+
+      - name: Upload Playwright artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: |
+            test-results/
+            server.log
+          if-no-files-found: ignore
 
   build-and-push:
     name: Build, smoke-test and push Docker image
@@ -81,13 +115,17 @@ jobs:
           load: true
           tags: ${{ env.IMAGE_NAME }}:test
 
-      - name: Smoke-test the image
+      - name: Smoke-test the image (API + front-end pages)
         run: |
           docker run -d --name app --network host \
             -e DATABASE_URL=postgresql+psycopg2://postgres:postgres@localhost:5432/fastapi_db \
             ${{ env.IMAGE_NAME }}:test
           for i in $(seq 1 20); do
-            curl -fs http://localhost:8000/health && exit 0
+            if curl -fs http://localhost:8000/health; then
+              curl -fs http://localhost:8000/login | grep -q login-form
+              curl -fs http://localhost:8000/register | grep -q register-form
+              exit 0
+            fi
             sleep 2
           done
           docker logs app

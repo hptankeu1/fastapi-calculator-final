@@ -2,7 +2,7 @@
 import pytest
 from pydantic import ValidationError
 
-from app.operations import compute
+from app.calculator import compute
 from app.schemas import CalculationCreate, UserCreate
 from app.security import create_access_token, decode_access_token, hash_password, verify_password
 
