@@ -40,3 +40,8 @@ def test_password_hashing_roundtrip():
 def test_token_roundtrip():
     assert decode_access_token(create_access_token(42)) == 42
     assert decode_access_token("not.a.token") is None
+
+
+def test_compute_overflow_raises():
+    with pytest.raises(OverflowError):
+        compute("multiply", 1e308, 10)

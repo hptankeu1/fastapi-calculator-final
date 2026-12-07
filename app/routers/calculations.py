@@ -60,6 +60,9 @@ def _apply_update(calc: Calculation, payload: CalculationUpdate, db: Session) ->
     except ZeroDivisionError:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
                             detail="Cannot divide by zero")
+    except OverflowError:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                            detail="Result is out of range")
     calc.type, calc.a, calc.b, calc.result = new_type, new_a, new_b, result
     db.commit()
     db.refresh(calc)

@@ -2,26 +2,30 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
-from app.calculator import CalculationType
+from app.calculator import CalculationType, compute
 
 
 class CalculationCreate(BaseModel):
     type: CalculationType = Field(examples=["add"])
-    a: float = Field(examples=[10])
-    b: float = Field(examples=[5])
+    a: float = Field(examples=[10], allow_inf_nan=False)
+    b: float = Field(examples=[5], allow_inf_nan=False)
 
     @model_validator(mode="after")
-    def no_divide_by_zero(self):
-        if self.type == CalculationType.divide and self.b == 0:
+    def result_is_valid(self):
+        try:
+            compute(self.type, self.a, self.b)
+        except ZeroDivisionError:
             raise ValueError("Cannot divide by zero")
+        except OverflowError:
+            raise ValueError("Result is out of range")
         return self
 
 
 class CalculationUpdate(BaseModel):
     """All fields optional; the result is recomputed on the server."""
     type: CalculationType | None = None
-    a: float | None = None
-    b: float | None = None
+    a: float | None = Field(default=None, allow_inf_nan=False)
+    b: float | None = Field(default=None, allow_inf_nan=False)
 
     @model_validator(mode="after")
     def at_least_one_field(self):

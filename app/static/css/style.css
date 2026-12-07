@@ -136,3 +136,149 @@ a { color: var(--accent); }
 
 .profile dt { color: var(--muted); font-size: 0.85rem; }
 .profile dd { margin: 0 0 12px; font-weight: 600; word-break: break-all; }
+
+/* ---------- Dashboard (Module 14) ---------- */
+body.app { align-items: flex-start; }
+
+.card.wide { max-width: 920px; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.topbar .subtitle { margin-bottom: 8px; }
+
+button.small { width: auto; padding: 6px 12px; font-size: 0.9rem; }
+button.secondary.small { margin-top: 0; }
+
+.panel {
+  border-top: 1px solid var(--border);
+  padding: 20px 0 8px;
+}
+.panel.highlight {
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 16px 18px 8px;
+  margin: 8px 0 16px;
+}
+.panel h2 { font-size: 1.1rem; margin: 0 0 14px; }
+.panel h3 { font-size: 1rem; margin: 0; }
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.panel-head h2 { margin: 0; }
+
+.count {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 6px;
+  margin-left: 6px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+select[aria-invalid="true"] { border-color: var(--error); }
+
+.calc-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0 14px;
+}
+.form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.form-actions button { width: auto; margin-top: 0; }
+.preview {
+  margin: 0 auto 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.inline-form { display: flex; align-items: flex-start; gap: 12px; }
+.inline-form .field { flex: 0 1 220px; margin-bottom: 8px; }
+.inline-form button { width: auto; margin-top: 28px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+th {
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.col-id { color: var(--muted); }
+.col-expr, .col-result { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.col-result { font-weight: 600; }
+.col-date { color: var(--muted); font-size: 0.85rem; }
+td.actions, th.actions-col { white-space: nowrap; text-align: right; }
+td.actions button { margin: 0 0 0 6px; }
+.confirm-text { font-size: 0.9rem; color: var(--error); margin-right: 4px; }
+
+button.danger { background: var(--error); }
+button.danger:hover { filter: brightness(0.9); background: var(--error); }
+button.danger-outline {
+  background: transparent;
+  color: var(--error);
+  border: 1px solid var(--border);
+}
+button.danger-outline:hover { background: var(--error-bg); }
+
+.empty { color: var(--muted); margin: 4px 0 12px; }
+
+.details {
+  margin: 8px 0 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.profile.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 4px 16px;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .card { padding: 24px 16px; }
+  .calc-form { grid-template-columns: 1fr; }
+  .topbar { flex-direction: column; }
+  .inline-form { flex-direction: column; gap: 0; }
+  .inline-form .field { flex-basis: auto; width: 100%; }
+  .inline-form button { margin-top: 0; width: 100%; }
+  .col-date { display: none; }
+  td, th { padding: 8px 6px; }
+  td.actions button { margin-left: 4px; padding: 6px 8px; }
+}

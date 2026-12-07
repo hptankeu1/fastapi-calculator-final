@@ -6,24 +6,134 @@
   <title>Dashboard · FastAPI Calculator</title>
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
-  <main class="card">
-    <p class="brand">FastAPI Calculator</p>
-    <h1 id="welcome">Loading…</h1>
-    <p class="subtitle">You are logged in. Calculations arrive in Module 14.</p>
+<body class="app">
+  <main class="card wide">
+    <header class="topbar">
+      <div>
+        <p class="brand">FastAPI Calculator</p>
+        <h1 id="welcome">Loading…</h1>
+        <p class="subtitle" id="profile-line"><span id="profile-email"></span></p>
+      </div>
+      <button id="logout" type="button" class="secondary small">Log out</button>
+    </header>
 
     <div id="message" class="message" role="alert" aria-live="polite" data-testid="message"></div>
 
-    <dl class="profile" id="profile" hidden>
-      <dt>Username</dt><dd id="profile-username"></dd>
-      <dt>Email</dt><dd id="profile-email"></dd>
-      <dt>Member since</dt><dd id="profile-created"></dd>
-    </dl>
+    <!-- ADD -->
+    <section class="panel" aria-labelledby="add-title">
+      <h2 id="add-title">New calculation</h2>
+      <form id="add-form" class="calc-form" novalidate>
+        <div class="field">
+          <label for="add-a">First number</label>
+          <input id="add-a" name="a" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 10">
+          <p id="add-a-error" class="field-error" data-testid="add-a-error"></p>
+        </div>
+        <div class="field">
+          <label for="add-type">Operation</label>
+          <select id="add-type" name="type">
+            <option value="">Choose…</option>
+            <option value="add">Add (+)</option>
+            <option value="subtract">Subtract (−)</option>
+            <option value="multiply">Multiply (×)</option>
+            <option value="divide">Divide (÷)</option>
+          </select>
+          <p id="add-type-error" class="field-error" data-testid="add-type-error"></p>
+        </div>
+        <div class="field">
+          <label for="add-b">Second number</label>
+          <input id="add-b" name="b" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5">
+          <p id="add-b-error" class="field-error" data-testid="add-b-error"></p>
+        </div>
+        <div class="form-actions">
+          <p class="preview" id="add-preview" data-testid="add-preview"></p>
+          <button id="add-submit" type="submit">Calculate &amp; save</button>
+        </div>
+      </form>
+    </section>
 
-    <button id="logout" type="button" class="secondary">Log out</button>
+    <!-- EDIT (hidden until a row's Edit button is clicked) -->
+    <section class="panel highlight" id="edit-panel" aria-labelledby="edit-title" hidden>
+      <h2 id="edit-title">Edit calculation</h2>
+      <form id="edit-form" class="calc-form" novalidate>
+        <input type="hidden" id="edit-id">
+        <div class="field">
+          <label for="edit-a">First number</label>
+          <input id="edit-a" name="a" type="text" inputmode="decimal" autocomplete="off">
+          <p id="edit-a-error" class="field-error" data-testid="edit-a-error"></p>
+        </div>
+        <div class="field">
+          <label for="edit-type">Operation</label>
+          <select id="edit-type" name="type">
+            <option value="">Choose…</option>
+            <option value="add">Add (+)</option>
+            <option value="subtract">Subtract (−)</option>
+            <option value="multiply">Multiply (×)</option>
+            <option value="divide">Divide (÷)</option>
+          </select>
+          <p id="edit-type-error" class="field-error" data-testid="edit-type-error"></p>
+        </div>
+        <div class="field">
+          <label for="edit-b">Second number</label>
+          <input id="edit-b" name="b" type="text" inputmode="decimal" autocomplete="off">
+          <p id="edit-b-error" class="field-error" data-testid="edit-b-error"></p>
+        </div>
+        <div class="form-actions">
+          <p class="preview" id="edit-preview" data-testid="edit-preview"></p>
+          <button id="edit-cancel" type="button" class="secondary">Cancel</button>
+          <button id="edit-submit" type="submit">Save changes</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- BROWSE -->
+    <section class="panel" aria-labelledby="browse-title">
+      <div class="panel-head">
+        <h2 id="browse-title">Your calculations <span id="calc-count" class="count" data-testid="calc-count">0</span></h2>
+        <button id="refresh" type="button" class="secondary small">Refresh</button>
+      </div>
+      <p id="empty-state" class="empty" data-testid="empty-state" hidden>No calculations yet. Add one above.</p>
+      <div class="table-wrap">
+        <table id="calc-table" data-testid="calc-table" hidden>
+          <thead>
+            <tr><th>ID</th><th>Calculation</th><th>Result</th><th class="col-date">Updated</th><th class="actions-col">Actions</th></tr>
+          </thead>
+          <tbody id="calc-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- READ -->
+    <section class="panel" aria-labelledby="read-title">
+      <h2 id="read-title">Look up a calculation</h2>
+      <form id="read-form" class="inline-form" novalidate>
+        <div class="field">
+          <label for="read-id">Calculation ID</label>
+          <input id="read-id" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1">
+          <p id="read-id-error" class="field-error" data-testid="read-id-error"></p>
+        </div>
+        <button id="read-submit" type="submit" class="secondary">View</button>
+      </form>
+
+      <div id="calc-details" class="details" data-testid="calc-details" hidden>
+        <div class="panel-head">
+          <h3 id="detail-title">Calculation</h3>
+          <button id="details-close" type="button" class="secondary small">Close</button>
+        </div>
+        <dl class="profile grid">
+          <div><dt>ID</dt><dd id="detail-id"></dd></div>
+          <div><dt>Operation</dt><dd id="detail-type"></dd></div>
+          <div><dt>First number</dt><dd id="detail-a"></dd></div>
+          <div><dt>Second number</dt><dd id="detail-b"></dd></div>
+          <div><dt>Result</dt><dd id="detail-result"></dd></div>
+          <div><dt>Created</dt><dd id="detail-created"></dd></div>
+          <div><dt>Updated</dt><dd id="detail-updated"></dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
 
   <script src="/static/js/auth.js"></script>
+  <script src="/static/js/calculations.js"></script>
   <script src="/static/js/dashboard.js"></script>
 </body>
 </html>

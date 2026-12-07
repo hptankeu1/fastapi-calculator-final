@@ -1546,3 +1546,329 @@
 2026-12-02 19:51:44 | DEBUG    | app.operations | subtract(5, 1) = 4
 2026-12-02 19:51:44 | DEBUG    | app.operations | multiply(2, 4) = 8
 2026-12-02 19:51:44 | DEBUG    | app.operations | divide(9, 3) = 3.0
+2026-12-06 19:32:55 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:55 | INFO     | calculator | Request: GET /
+2026-12-06 19:32:55 | INFO     | calculator | Response: GET / -> 200
+2026-12-06 19:32:55 | INFO     | httpx | HTTP Request: GET http://testserver/ "HTTP/1.1 200 OK"
+2026-12-06 19:32:55 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:55 | INFO     | calculator | Request: GET /health
+2026-12-06 19:32:55 | INFO     | calculator | Response: GET /health -> 200
+2026-12-06 19:32:55 | INFO     | httpx | HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+2026-12-06 19:32:55 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:55 | INFO     | calculator | Request: POST /add
+2026-12-06 19:32:55 | DEBUG    | app.operations | add(10.0, 5.0) = 15.0
+2026-12-06 19:32:55 | INFO     | calculator | add(10.0, 5.0) = 15.0
+2026-12-06 19:32:55 | INFO     | calculator | Response: POST /add -> 200
+2026-12-06 19:32:55 | INFO     | httpx | HTTP Request: POST http://testserver/add "HTTP/1.1 200 OK"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /add
+2026-12-06 19:32:56 | DEBUG    | app.operations | add(-1.5, 2.5) = 1.0
+2026-12-06 19:32:56 | INFO     | calculator | add(-1.5, 2.5) = 1.0
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /add -> 200
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/add "HTTP/1.1 200 OK"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /subtract
+2026-12-06 19:32:56 | DEBUG    | app.operations | subtract(10.0, 5.0) = 5.0
+2026-12-06 19:32:56 | INFO     | calculator | subtract(10.0, 5.0) = 5.0
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /subtract -> 200
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/subtract "HTTP/1.1 200 OK"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /subtract
+2026-12-06 19:32:56 | DEBUG    | app.operations | subtract(5.0, 10.0) = -5.0
+2026-12-06 19:32:56 | INFO     | calculator | subtract(5.0, 10.0) = -5.0
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /subtract -> 200
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/subtract "HTTP/1.1 200 OK"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /multiply
+2026-12-06 19:32:56 | DEBUG    | app.operations | multiply(10.0, 5.0) = 50.0
+2026-12-06 19:32:56 | INFO     | calculator | multiply(10.0, 5.0) = 50.0
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /multiply -> 200
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/multiply "HTTP/1.1 200 OK"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /multiply
+2026-12-06 19:32:56 | DEBUG    | app.operations | multiply(-3.0, 2.5) = -7.5
+2026-12-06 19:32:56 | INFO     | calculator | multiply(-3.0, 2.5) = -7.5
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /multiply -> 200
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/multiply "HTTP/1.1 200 OK"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /divide
+2026-12-06 19:32:56 | DEBUG    | app.operations | divide(10.0, 5.0) = 2.0
+2026-12-06 19:32:56 | INFO     | calculator | divide(10.0, 5.0) = 2.0
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /divide -> 200
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/divide "HTTP/1.1 200 OK"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /divide
+2026-12-06 19:32:56 | DEBUG    | app.operations | divide(7.0, 2.0) = 3.5
+2026-12-06 19:32:56 | INFO     | calculator | divide(7.0, 2.0) = 3.5
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /divide -> 200
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/divide "HTTP/1.1 200 OK"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /divide
+2026-12-06 19:32:56 | ERROR    | app.operations | divide(10.0, 0.0) failed: division by zero
+2026-12-06 19:32:56 | ERROR    | calculator | divide error: Cannot divide by zero!
+2026-12-06 19:32:56 | ERROR    | calculator | HTTPException on /divide: Cannot divide by zero!
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /divide -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/divide "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /add
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /add: a: Value error, Both a and b must be numbers.
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /add -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/add "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /subtract
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /subtract: a: Value error, Both a and b must be numbers.
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /subtract -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/subtract "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /multiply
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /multiply: a: Value error, Both a and b must be numbers.
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /multiply -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/multiply "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /divide
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /divide: a: Value error, Both a and b must be numbers.
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /divide -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/divide "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /add
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /add: b: Field required
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /add -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/add "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /subtract
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /subtract: b: Field required
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /subtract -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/subtract "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /multiply
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /multiply: b: Field required
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /multiply -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/multiply "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /divide
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /divide: b: Field required
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /divide -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/divide "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /add
+2026-12-06 19:32:56 | ERROR    | calculator | Validation error on /add: a: Value error, Both a and b must be numbers.
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /add -> 400
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/add "HTTP/1.1 400 Bad Request"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: GET /add
+2026-12-06 19:32:56 | INFO     | calculator | Response: GET /add -> 405
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: GET http://testserver/add "HTTP/1.1 405 Method Not Allowed"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:56 | INFO     | calculator | Request: POST /power
+2026-12-06 19:32:56 | INFO     | calculator | Response: POST /power -> 404
+2026-12-06 19:32:56 | INFO     | httpx | HTTP Request: POST http://testserver/power "HTTP/1.1 404 Not Found"
+2026-12-06 19:32:56 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:57 | INFO     | httpx | HTTP Request: POST http://testserver/register "HTTP/1.1 201 Created"
+2026-12-06 19:32:57 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:57 | INFO     | httpx | HTTP Request: POST http://testserver/register "HTTP/1.1 201 Created"
+2026-12-06 19:32:57 | INFO     | httpx | HTTP Request: POST http://testserver/register "HTTP/1.1 201 Created"
+2026-12-06 19:32:57 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:57 | INFO     | httpx | HTTP Request: POST http://testserver/register "HTTP/1.1 201 Created"
+2026-12-06 19:32:57 | INFO     | httpx | HTTP Request: POST http://testserver/register "HTTP/1.1 409 Conflict"
+2026-12-06 19:32:57 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:58 | INFO     | httpx | HTTP Request: POST http://testserver/register "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:32:58 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:58 | INFO     | httpx | HTTP Request: POST http://testserver/register "HTTP/1.1 201 Created"
+2026-12-06 19:32:58 | INFO     | httpx | HTTP Request: POST http://testserver/login "HTTP/1.1 200 OK"
+2026-12-06 19:32:58 | INFO     | httpx | HTTP Request: GET http://testserver/users/me "HTTP/1.1 200 OK"
+2026-12-06 19:32:58 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:58 | INFO     | httpx | HTTP Request: POST http://testserver/register "HTTP/1.1 201 Created"
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: POST http://testserver/login "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:32:59 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: POST http://testserver/login "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:32:59 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: GET http://testserver/register "HTTP/1.1 200 OK"
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: GET http://testserver/login "HTTP/1.1 200 OK"
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: GET http://testserver/dashboard "HTTP/1.1 200 OK"
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: GET http://testserver/static/js/auth.js "HTTP/1.1 200 OK"
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: GET http://testserver/ "HTTP/1.1 307 Temporary Redirect"
+2026-12-06 19:32:59 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:32:59 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:32:59 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:00 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:00 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:00 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:00 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:00 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:00 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:00 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:00 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:01 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: GET http://testserver/calculations/1 "HTTP/1.1 200 OK"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: GET http://testserver/calculations "HTTP/1.1 200 OK"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: PUT http://testserver/calculations/1 "HTTP/1.1 200 OK"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: PATCH http://testserver/calculations/1 "HTTP/1.1 200 OK"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: DELETE http://testserver/calculations/1 "HTTP/1.1 204 No Content"
+2026-12-06 19:33:01 | INFO     | httpx | HTTP Request: GET http://testserver/calculations/1 "HTTP/1.1 404 Not Found"
+2026-12-06 19:33:02 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:02 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:02 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:02 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:02 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:02 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:02 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:02 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:03 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:03 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:03 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:03 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:03 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:03 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:03 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:03 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:04 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:04 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:04 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:04 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:04 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:04 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: PATCH http://testserver/calculations/1 "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: GET http://testserver/calculations/1 "HTTP/1.1 200 OK"
+2026-12-06 19:33:05 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: PATCH http://testserver/calculations/1 "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:05 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:05 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:06 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:06 | INFO     | httpx | HTTP Request: GET http://testserver/calculations/9999 "HTTP/1.1 404 Not Found"
+2026-12-06 19:33:06 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:06 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:06 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:06 | INFO     | httpx | HTTP Request: PUT http://testserver/calculations/9999 "HTTP/1.1 404 Not Found"
+2026-12-06 19:33:06 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:06 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: PATCH http://testserver/calculations/9999 "HTTP/1.1 404 Not Found"
+2026-12-06 19:33:07 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: DELETE http://testserver/calculations/9999 "HTTP/1.1 404 Not Found"
+2026-12-06 19:33:07 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: GET http://testserver/calculations "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: GET http://testserver/calculations/1 "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:33:07 | INFO     | httpx | HTTP Request: DELETE http://testserver/calculations/1 "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:33:07 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: GET http://testserver/calculations "HTTP/1.1 200 OK"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: GET http://testserver/calculations/1 "HTTP/1.1 404 Not Found"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: PATCH http://testserver/calculations/1 "HTTP/1.1 404 Not Found"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: DELETE http://testserver/calculations/1 "HTTP/1.1 404 Not Found"
+2026-12-06 19:33:08 | INFO     | httpx | HTTP Request: GET http://testserver/calculations/1 "HTTP/1.1 200 OK"
+2026-12-06 19:33:08 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:09 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:09 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:09 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:09 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:09 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:09 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:09 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:09 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:10 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:10 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:10 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:10 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:10 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:10 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:10 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:10 | INFO     | httpx | HTTP Request: PATCH http://testserver/calculations/1 "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:10 | INFO     | httpx | HTTP Request: GET http://testserver/calculations/1 "HTTP/1.1 200 OK"
+2026-12-06 19:33:10 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:11 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:11 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:11 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:11 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:11 | INFO     | httpx | HTTP Request: POST http://testserver/calculations "HTTP/1.1 201 Created"
+2026-12-06 19:33:11 | INFO     | httpx | HTTP Request: DELETE http://testserver/calculations/2 "HTTP/1.1 204 No Content"
+2026-12-06 19:33:11 | INFO     | httpx | HTTP Request: GET http://testserver/calculations "HTTP/1.1 200 OK"
+2026-12-06 19:33:12 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:12 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 409 Conflict"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 409 Conflict"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:13 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 422 Unprocessable Entity"
+2026-12-06 19:33:13 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:14 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:14 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:14 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:14 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:14 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:15 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:15 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:15 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:33:15 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:15 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:33:15 | DEBUG    | asyncio | Using selector: EpollSelector
+2026-12-06 19:33:15 | INFO     | httpx | HTTP Request: POST http://testserver/users/register "HTTP/1.1 201 Created"
+2026-12-06 19:33:16 | INFO     | httpx | HTTP Request: POST http://testserver/users/login "HTTP/1.1 200 OK"
+2026-12-06 19:33:16 | INFO     | httpx | HTTP Request: GET http://testserver/users/me "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:33:16 | INFO     | httpx | HTTP Request: GET http://testserver/users/me "HTTP/1.1 401 Unauthorized"
+2026-12-06 19:33:16 | INFO     | httpx | HTTP Request: GET http://testserver/users/me "HTTP/1.1 200 OK"
+2026-12-06 19:33:16 | DEBUG    | app.operations | add(2, 3) = 5
+2026-12-06 19:33:16 | DEBUG    | app.operations | add(-2, -3) = -5
+2026-12-06 19:33:16 | DEBUG    | app.operations | add(-2, 3) = 1
+2026-12-06 19:33:16 | DEBUG    | app.operations | add(0, 0) = 0
+2026-12-06 19:33:16 | DEBUG    | app.operations | add(2.5, 3.5) = 6.0
+2026-12-06 19:33:16 | DEBUG    | app.operations | add(10000000000.0, 10000000000.0) = 20000000000.0
+2026-12-06 19:33:16 | DEBUG    | app.operations | subtract(5, 3) = 2
+2026-12-06 19:33:16 | DEBUG    | app.operations | subtract(3, 5) = -2
+2026-12-06 19:33:16 | DEBUG    | app.operations | subtract(-5, -3) = -2
+2026-12-06 19:33:16 | DEBUG    | app.operations | subtract(0, 0) = 0
+2026-12-06 19:33:16 | DEBUG    | app.operations | subtract(5.5, 2.25) = 3.25
+2026-12-06 19:33:16 | DEBUG    | app.operations | multiply(2, 3) = 6
+2026-12-06 19:33:16 | DEBUG    | app.operations | multiply(-2, 3) = -6
+2026-12-06 19:33:16 | DEBUG    | app.operations | multiply(-2, -3) = 6
+2026-12-06 19:33:16 | DEBUG    | app.operations | multiply(0, 100) = 0
+2026-12-06 19:33:16 | DEBUG    | app.operations | multiply(2.5, 4) = 10.0
+2026-12-06 19:33:16 | DEBUG    | app.operations | divide(6, 3) = 2.0
+2026-12-06 19:33:16 | DEBUG    | app.operations | divide(-6, 3) = -2.0
+2026-12-06 19:33:16 | DEBUG    | app.operations | divide(-6, -3) = 2.0
+2026-12-06 19:33:16 | DEBUG    | app.operations | divide(0, 5) = 0.0
+2026-12-06 19:33:16 | DEBUG    | app.operations | divide(7, 2) = 3.5
+2026-12-06 19:33:16 | DEBUG    | app.operations | divide(1, 3) = 0.3333333333333333
+2026-12-06 19:33:16 | ERROR    | app.operations | divide(1, 0) failed: division by zero
+2026-12-06 19:33:16 | ERROR    | app.operations | divide(0, 0) failed: division by zero
+2026-12-06 19:33:16 | ERROR    | app.operations | divide(-5, 0) failed: division by zero
+2026-12-06 19:33:16 | ERROR    | app.operations | divide(2.5, 0) failed: division by zero
+2026-12-06 19:33:17 | DEBUG    | app.operations | divide(4, 2) = 2.0
+2026-12-06 19:33:17 | ERROR    | app.operations | divide(10, 0) failed: division by zero
+2026-12-06 19:33:17 | DEBUG    | app.operations | add(1, 2) = 3
+2026-12-06 19:33:17 | DEBUG    | app.operations | subtract(5, 1) = 4
+2026-12-06 19:33:17 | DEBUG    | app.operations | multiply(2, 4) = 8
+2026-12-06 19:33:17 | DEBUG    | app.operations | divide(9, 3) = 3.0

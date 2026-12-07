@@ -115,3 +115,30 @@ def test_users_cannot_access_each_others_calculations(client, auth_headers):
     assert client.delete(f"/calculations/{calc_id}", headers=bob).status_code == 404
     # Alice still has it
     assert client.get(f"/calculations/{calc_id}", headers=auth_headers).status_code == 200
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"type": "multiply", "a": 1e308, "b": 10},   # overflows to infinity
+        {"type": "add", "a": "inf", "b": 1},          # infinity as input
+        {"type": "add", "a": "nan", "b": 1},          # NaN as input
+    ],
+)
+def test_add_out_of_range_returns_422(client, auth_headers, payload):
+    assert client.post("/calculations", json=payload, headers=auth_headers).status_code == 422
+
+
+def test_edit_out_of_range_returns_422(client, auth_headers):
+    calc_id = create(client, auth_headers, "multiply", 2, 3).json()["id"]
+    r = client.patch(f"/calculations/{calc_id}", json={"a": 1e308, "b": 1e10},
+                     headers=auth_headers)
+    assert r.status_code == 422
+    assert client.get(f"/calculations/{calc_id}", headers=auth_headers).json()["result"] == 6
+
+
+def test_browse_does_not_show_other_users_data_and_delete_leaves_others(client, auth_headers):
+    ids = [create(client, auth_headers, "add", i, i).json()["id"] for i in range(3)]
+    client.delete(f"/calculations/{ids[1]}", headers=auth_headers)
+    remaining = [c["id"] for c in client.get("/calculations", headers=auth_headers).json()]
+    assert remaining == [ids[0], ids[2]]

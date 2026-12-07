@@ -1,4 +1,5 @@
 """Arithmetic operations, selected by name (simple factory)."""
+import math
 from enum import Enum
 
 
@@ -36,4 +37,7 @@ OPERATIONS = {
 
 
 def compute(calc_type: CalculationType | str, a: float, b: float) -> float:
-    return OPERATIONS[CalculationType(calc_type)](a, b)
+    result = OPERATIONS[CalculationType(calc_type)](a, b)
+    if not math.isfinite(result):
+        raise OverflowError("Result is out of range")
+    return result

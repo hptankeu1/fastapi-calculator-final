@@ -3,6 +3,10 @@ const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
 const submitBtn = document.getElementById("submit");
 
+if (new URLSearchParams(window.location.search).has("expired")) {
+  showMessage("Your session has expired. Please log in again.", "error");
+}
+
 function validate() {
   let ok = true;
   const email = emailInput.value.trim();
